@@ -1,0 +1,463 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    15px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+#root > div {
+  --bg: #f5f7f4;
+  --panel: white;
+  --ink: #172f2c;
+  --muted: #607471;
+  --accent: #076958;
+  --line: #e2e9e5;
+  --tint: #d7f5e5;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100dvh;
+  overflow: hidden;
+}
+#root > .dark {
+  --bg: #101d1d;
+  --panel: #1a2b2b;
+  --ink: #eefaf5;
+  --muted: #aac3bf;
+  --accent: #7fe0bd;
+  --line: #2b4340;
+  --tint: #214d43;
+  color-scheme: dark;
+}
+main,
+nav {
+  max-width: 520px;
+  margin: auto;
+}
+main {
+  padding: calc(env(safe-area-inset-top) + 17px) 19px
+    calc(106px + env(safe-area-inset-bottom));
+}
+button,
+a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 6px 9px;
+  border-radius: 14px;
+  transition:
+    background 0.15s,
+    scale 0.15s;
+}
+button:active,
+a:active {
+  scale: 0.97;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+svg {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+}
+header,
+.heading,
+.entry,
+.pair,
+.actions,
+.install,
+nav,
+nav button,
+.shield {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+header {
+  margin-bottom: 18px;
+}
+header > div {
+  display: flex;
+}
+header button {
+  color: var(--ink);
+}
+.brand {
+  font-weight: 800;
+  letter-spacing: -1px;
+  font-size: 23px;
+  padding: 0;
+  gap: 10px;
+}
+.brand img {
+  border-radius: 12px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  letter-spacing: -1.2px;
+  font-size: 31px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.55px;
+  margin: 22px 0 11px;
+}
+p {
+  margin: 12px 0 18px;
+  color: var(--muted);
+}
+.hero,
+.panel,
+.card,
+.entry,
+.pair button,
+.install {
+  border-radius: 22px;
+  background: var(--panel);
+  box-shadow: 0 3px 12px #123c3010;
+  border: 1px solid var(--line);
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: white;
+  border: 0;
+  background: #126460;
+}
+.hero > div {
+  position: relative;
+  padding: 24px 20px;
+}
+.hero label {
+  letter-spacing: 1.8px;
+  font-weight: 700;
+  font-size: 11px;
+  color: #c5f7df;
+}
+.hero h1 {
+  font-size: clamp(27px, 8.7vw, 41px);
+  letter-spacing: -1.5px;
+  margin: 8px 0 0;
+}
+.hero p {
+  color: #eefbf8;
+  margin: 3px 0 0;
+  font-size: 14px;
+}
+.hero button {
+  margin-top: 20px;
+  min-height: 36px;
+  border-radius: 50px;
+  background: #c3f7cb;
+  color: #103f38;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+.hero button svg {
+  width: 16px;
+  height: 16px;
+}
+progress {
+  display: block;
+  width: 48%;
+  height: 7px;
+  appearance: none;
+  margin-top: 11px;
+  accent-color: #c3f7cb;
+}
+progress::-webkit-progress-bar {
+  background: #ffffff40;
+  border-radius: 8px;
+}
+progress::-webkit-progress-value {
+  background: #c3f7cb;
+  border-radius: 8px;
+}
+.install {
+  margin-top: 12px;
+  padding: 5px;
+  gap: 3px;
+  border-radius: 18px;
+}
+.install a,
+.primary {
+  background: #096653;
+  color: white;
+  flex: 1;
+}
+.install button,
+.install a {
+  font-size: 13px;
+}
+.install button {
+  padding: 6px 12px;
+}
+.install svg,
+.pair svg,
+.shield svg {
+  width: 18px;
+}
+.pair button {
+  flex: 1;
+  padding: 14px 5px;
+  border-radius: 15px;
+  font-size: 14px;
+}
+.heading button {
+  font-size: 13px;
+}
+.heading h2 + button {
+  margin-top: 12px;
+  padding-right: 2px;
+}
+.panel {
+  padding: 0 15px;
+  overflow: hidden;
+}
+.row,
+.entry {
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  justify-content: flex-start;
+  gap: 13px;
+  padding: 15px 0;
+  border-radius: 0;
+}
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+.row > svg {
+  margin-left: auto;
+  color: var(--muted);
+  width: 17px;
+}
+small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 3px;
+  font-size: 13px;
+}
+.tile {
+  width: 45px;
+  height: 45px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.mint {
+  background: #d9f6e9;
+  color: #08765a;
+}
+.peach {
+  background: #ffead8;
+  color: #af5420;
+}
+.lilac {
+  background: #ece8ff;
+  color: #664fc5;
+}
+.shield {
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 550;
+  margin: 17px 0;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  padding: 10px 12px calc(env(safe-area-inset-bottom) + 10px);
+  z-index: 2;
+}
+nav button {
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+  position: relative;
+  padding: 6px;
+}
+nav .active,
+.on {
+  background: var(--tint);
+  color: var(--accent);
+}
+em {
+  position: absolute;
+  background: #b64234;
+  color: white;
+  border-radius: 20px;
+  right: 12%;
+  padding: 1px 5px;
+  font-style: normal;
+}
+.entry {
+  padding: 12px;
+  margin: 9px 0;
+  border-radius: 15px;
+  gap: 4px;
+}
+.entry > :first-child:not(input),
+.entry div {
+  flex: 1;
+  text-align: left;
+  display: block;
+  color: inherit;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.entry input {
+  width: 23px;
+  height: 23px;
+  accent-color: var(--accent);
+  margin-right: 10px;
+}
+.primary,
+.wide {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+}
+.wide {
+  background: var(--tint);
+  overflow-wrap: anywhere;
+}
+.card {
+  margin: 20px 6px 25px;
+  text-align: center;
+  padding: 44px 20px;
+  touch-action: none;
+  user-select: none;
+  overflow-wrap: anywhere;
+  box-shadow:
+    0 11px 0 -5px var(--tint),
+    0 16px 32px #12291914;
+}
+.card .tile {
+  width: 84px;
+  height: 84px;
+  border-radius: 26px;
+  margin: auto;
+}
+.card svg {
+  width: 38px;
+  height: 38px;
+}
+.card h2 {
+  max-height: 84px;
+  overflow: auto;
+}
+.actions button {
+  flex: 1;
+  flex-direction: column;
+  background: var(--panel);
+  font-size: 13px;
+  padding: 13px;
+}
+.actions button:first-child {
+  color: #bc423c;
+  background: #ffe6e1;
+}
+.actions button:last-child {
+  background: var(--tint);
+}
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  background: #001e1e85;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.scrim section {
+  border-radius: 25px;
+  background: var(--panel);
+  width: min(100%, 430px);
+  max-height: 85dvh;
+  overflow: auto;
+  padding: 22px;
+}
+.scrim h2,
+.scrim h2 + button {
+  margin: 0;
+}
+form label {
+  display: block;
+  margin: 12px 0;
+  font-weight: 650;
+}
+form input {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  font: 16px inherit;
+  font-size: 16px;
+  margin-top: 5px;
+}
+aside {
+  position: fixed;
+  bottom: calc(95px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 12px 18px;
+  border-radius: 16px;
+  width: min(90%, 420px);
+  z-index: 6;
+  pointer-events: none;
+}
+@media (max-width: 360px) {
+  main {
+    padding-inline: 12px;
+  }
+  .install button,
+  .install a {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .hero > div {
+    padding: 18px 14px;
+  }
+}
+@media (min-width: 600px) {
+  main {
+    padding-top: 32px;
+  }
+  .hero > div {
+    padding: 30px;
+  }
+  nav {
+    border-radius: 24px 24px 0 0;
+  }
+}
