@@ -46,6 +46,9 @@ try {
       { ...file("renamed.txt"), buffer: Buffer.from([255, 216, 255, 0]) },
     ]);
   await page.getByText("3 items").waitFor();
+  await click("Protect Trail Maps");
+  await page.getByText("Start swiping · 1").waitFor();
+  await click("Protect Trail Maps");
   await page.getByText("Start swiping · 2").click();
   await page.locator("aside").waitFor({ state: "hidden" });
   await capture("deck");
@@ -83,6 +86,7 @@ try {
   await page.reload();
   await page.getByText("30.00 GB").waitFor();
   await click("Toggle theme");
+  assert.equal(await page.locator(".dark").count(), 1);
   await click("Journey");
   await page.getByText("1 cleanup session").waitFor();
   console.log(

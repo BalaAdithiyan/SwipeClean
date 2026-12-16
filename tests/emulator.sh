@@ -11,7 +11,8 @@ cat > "$RUNNER_TEMP/AndroidManifest.xml" <<'XML'
 </activity></application></manifest>
 XML
 "$tools/aapt2" link -I "$ANDROID_HOME/platforms/android-35/android.jar" --manifest "$RUNNER_TEMP/AndroidManifest.xml" -o "$RUNNER_TEMP/fixture.apk"
-"$tools/apksigner" sign --ks "$HOME/.android/debug.keystore" --ks-pass pass:android "$RUNNER_TEMP/fixture.apk"
+keytool -genkeypair -alias fixture -keystore "$RUNNER_TEMP/fixture.p12" -storepass android -dname "CN=Test" -keyalg RSA -validity 1
+"$tools/apksigner" sign --ks "$RUNNER_TEMP/fixture.p12" --ks-pass pass:android "$RUNNER_TEMP/fixture.apk"
 adb install "$RUNNER_TEMP/fixture.apk"
 adb install android/app/build/outputs/apk/debug/app-debug.apk
 echo "SwipeClean disposable test file" > "$RUNNER_TEMP/SwipeCheck.txt"
