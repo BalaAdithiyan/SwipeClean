@@ -4,7 +4,7 @@
   "main": "index.js",
   "scripts": {
     "test": "tsx --test tests/*.test.ts",
-    "build": "tsc && vite build"
+    "build": "tsc && vite build && node offline.mjs"
   },
   "keywords": [],
   "author": "",
@@ -30,6 +30,6 @@
     "vite": "^6.4.6"
   },
   "overrides": {
-    "tar": "7.5.11"
+    "tar": "8.1.9"
   }
 }
