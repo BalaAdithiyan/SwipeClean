@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SwipeClean</string>
+    <string name="title_activity_main">SwipeClean</string>
+    <string name="package_name">io.github.balaadithiyan.swipeclean</string>
+    <string name="custom_url_scheme">io.github.balaadithiyan.swipeclean</string>
+</resources>

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.jks
+*.p12
+.env*
+*.log
+test-results/

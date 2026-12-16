@@ -1,0 +1,72 @@
+name: Build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci && npm test && npm run build
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npx cap sync android
+      - name: Compile Android
+        run: |
+          export APP_VERSION="${GITHUB_REF_NAME#v}"
+          cd android
+          bash gradlew :app:assembleRelease --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          name: unsigned
+          path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+  pages:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deploy
+  release:
+    needs: check
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: unsigned
+      - name: Sign and verify
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          set -eu
+          trap 'rm -f "$RUNNER_TEMP/release.p12"' EXIT
+          echo "$SIGNING_KEY" | base64 -d > "$RUNNER_TEMP/release.p12"
+          tools="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)"
+          "$tools" sign --ks "$RUNNER_TEMP/release.p12" --ks-pass env:SIGNING_PASSWORD --ks-key-alias release --out SwipeClean.apk app-release-unsigned.apk
+          "$tools" verify --verbose --print-certs SwipeClean.apk
+          sha256sum SwipeClean.apk > SHA256SUMS
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" SwipeClean.apk SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --notes "Install SwipeClean.apk on Android. On iPhone open https://balaadithiyan.github.io/SwipeClean/ in Safari and add it to your Home Screen. Physical-device testing is pending."
